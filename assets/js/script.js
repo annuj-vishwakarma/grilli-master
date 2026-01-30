@@ -171,21 +171,72 @@ window.addEventListener("mousemove", function (event) {
 
 
 // ======================================== //
+
+// document.addEventListener("DOMContentLoaded", () => {
+// const reservationForm = document.getElementById("reservationForm");
+// const successPopup = document.getElementById("successPopup");
+
+// if (reservationForm && successPopup) {
+//   reservationForm.addEventListener("submit", function (e) {
+//     e.preventDefault(); // page reload stop
+//      console.log("FORM SUBMITTED");
+//     successPopup.style.display = "flex";
+//     reservationForm.reset();
+//   });
+// }
+
+// window.closePopup = function () {
+//   successPopup.style.display = "none";
+// };
+// });
+
+
+
+// ======================================== //
 document.addEventListener("DOMContentLoaded", () => {
-const reservationForm = document.getElementById("reservationForm");
-const successPopup = document.getElementById("successPopup");
 
-if (reservationForm && successPopup) {
-  reservationForm.addEventListener("submit", function (e) {
-    e.preventDefault(); // page reload stop
-     console.log("FORM SUBMITTED");
-    successPopup.style.display = "flex";
-    reservationForm.reset();
-  });
-}
+  const reservationForm = document.getElementById("reservationForm");
+  const subscribeForm = document.getElementById("subscribeForm");
+  const successPopup = document.getElementById("successPopup");
 
-window.closePopup = function () {
-  successPopup.style.display = "none";
-};
+  const popupTitle = document.getElementById("popupTitle");
+  const popupText = document.getElementById("popupText");
+  const popupSubtitle = document.getElementById("popupSubtitle");
+
+
+  // ===== Reservation Popup =====
+  if (reservationForm) {
+    reservationForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      popupTitle.innerText = "Table Booked Successfully";
+      popupText.innerHTML =
+        "Thank you for choosing Grilli. <br> We look forward to serving you.";
+
+      successPopup.style.display = "flex";
+      reservationForm.reset();
+    });
+  }
+
+  // ===== Subscribe Popup =====
+  if (subscribeForm) {
+    subscribeForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+       popupSubtitle.style.display = "none";
+      popupTitle.innerText = "You’re in! 🎉";
+      popupText.innerHTML =
+        "Thanks for subscribing. <br> You’ll hear from us soon.";
+
+      successPopup.style.display = "flex";
+      subscribeForm.reset();
+    });
+  }
+
+  // ===== Close Popup =====
+  window.closePopup = function () {
+    successPopup.style.display = "none";
+  };
+
 });
 
