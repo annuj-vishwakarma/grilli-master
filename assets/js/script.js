@@ -168,3 +168,24 @@ window.addEventListener("mousemove", function (event) {
   }
 
 });
+
+
+// ======================================== //
+document.addEventListener("DOMContentLoaded", () => {
+const reservationForm = document.getElementById("reservationForm");
+const successPopup = document.getElementById("successPopup");
+
+if (reservationForm && successPopup) {
+  reservationForm.addEventListener("submit", function (e) {
+    e.preventDefault(); // page reload stop
+     console.log("FORM SUBMITTED");
+    successPopup.style.display = "flex";
+    reservationForm.reset();
+  });
+}
+
+window.closePopup = function () {
+  successPopup.style.display = "none";
+};
+});
+
